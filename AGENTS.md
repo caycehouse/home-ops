@@ -75,6 +75,7 @@ kubernetes/apps/<namespace>/
 Kustomize Components included by apps via `components:` in their `ks.yaml` (or the namespace `kustomization.yaml`):
 
 - **kopiur/statefulset** — kopiur SnapshotPolicy/SnapshotSchedule/Restore for backups of a StatefulSet app; parameterized by the `${APP}` substitution from the app's `ks.yaml`. The app's volumeClaimTemplate is named `config` (or `KOPIUR_CLAIM`) and its `dataSourceRef` points at the `Restore`, so the policy backs up `config-${APP}-0`. Snapshot backup and populator restore movers run centrally in `kopiur-system`, so the repository ExternalSecret lives only there. A restore into an existing PVC (`target.pvcRef`, or `target.pvc` when the PVC already exists) still runs in the workload namespace and needs repository credentials there, which this component does not supply.
+- **cnpg** — CloudNativePG `Cluster` `${APP}-postgres` with Barman Cloud plugin WAL archiving and daily base backups to R2 (`s3://cloudnative-pg/${APP}/pg${CNPG_MAJOR}/`); set `APP` and `CNPG_MAJOR` (and optionally `CNPG_CAPACITY`, default 5Gi) in `postBuild.substitute`. It bootstraps by restoring from backup; add `cnpg/initdb` for a database's first deploy and remove it after the first base backup. `cnpg/vchord` enables the vchord extension. See `bootstrap/README.md`.
 - **alerts** — Alertmanager + GitHub-status providers, included namespace-wide.
 
 ### Secrets

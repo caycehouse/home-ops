@@ -11,6 +11,5 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: flux-operator-mcp
-    namespace: flux-system
   targetNamespace: flux-system
   wait: true

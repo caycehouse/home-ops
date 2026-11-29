@@ -16,5 +16,4 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: twitchdropsminer
-    namespace: flux-system
   targetNamespace: default

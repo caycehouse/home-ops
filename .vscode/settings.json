@@ -45,7 +45,7 @@
     "network": "folder_connection",
     "o11y": "folder_debug",
     "miroir-system": "folder_database",
-    "system-upgrade": "folder_download",
+    "tuppr-upgrade": "folder_download",
     "kopiur-system": "folder_aws"
   },
   "terminal.integrated.fontSize": 14,

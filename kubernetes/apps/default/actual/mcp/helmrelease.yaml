@@ -21,7 +21,7 @@ spec:
           app:
             image:
               repository: ghcr.io/agigante80/actual-mcp-server
-              tag: 0.41.3@sha256:60d08256647b26bfa8b7481e224bc6170ddb63b3e6960ffe613185fb1b444bb7
+              tag: 0.42.0@sha256:64196b1c8ec6a0fc69443736e942e0c3aac475d89ae1511a733441bb18375541
             env:
               ACTUAL_SERVER_URL: http://actual.default.svc.cluster.local
               MCP_BRIDGE_PORT: &port 80

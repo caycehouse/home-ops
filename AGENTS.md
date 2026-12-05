@@ -18,7 +18,7 @@ Common cluster operations (`mise run //kubernetes:…`):
 
 - `sync hr|ks|gitrepo|ocirepo|es` — force-reconcile all resources of a Flux kind
 - `apply-ks <ns> <ks>` / `delete-ks <ns> <ks>` — render a Flux Kustomization locally (via `flate build ks`) and apply/delete it
-- `browse-pvc <ns> <claim>`, `view-secret <ns> <secret>`, `debug-node <node>`, `prune-pods`
+- `browse-pvc <ns> <claim>`, `view-secret <ns> <secret>`, `debug-node <node>`
 
 Talos / bootstrap (destructive tasks prompt for confirmation):
 

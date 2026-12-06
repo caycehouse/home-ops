@@ -18,11 +18,11 @@ spec:
       enabled: true
       params:
         - name: main-switch
-          target: 192.168.1.166
+          target: mainswitch.internal
         - name: pdu-pro
-          target: 192.168.1.216
+          target: usp-pdu-pro.internal
         - name: udm
-          target: 192.168.1.1
+          target: unifi.internal
       relabelings:
         - sourceLabels:
             - __param_target

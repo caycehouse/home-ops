@@ -222,6 +222,15 @@ spec:
               lbipam.cilium.io/ips: 192.168.69.125
           spec:
             type: LoadBalancer
+            ports:
+              - name: syslog-tcp-0
+                protocol: TCP
+                port: 5140
+                targetPort: 5140
+              - name: syslog-udp-0
+                protocol: UDP
+                port: 5140
+                targetPort: 5140
         storage:
           storageClassName: miroir-local
           resources:
@@ -233,6 +242,9 @@ spec:
             name: vlsingle
         syslogSpec:
           tcpListeners:
+            - listenPort: 5140
+              streamFields: '["hostname","app_name"]'
+          udpListeners:
             - listenPort: 5140
               streamFields: '["hostname","app_name"]'
     vlagent:
@@ -322,5 +334,21 @@ spec:
                 annotations:
                   summary: Container {{ $labels.container }} in pod {{ $labels.namespace }}/{{ $labels.pod }} has been OOMKilled {{ $value }} times in the last 10 minutes.
                 expr: (kube_pod_container_status_restarts_total - kube_pod_container_status_restarts_total offset 10m >= 1) and ignoring (reason) min_over_time(kube_pod_container_status_last_terminated_reason{reason="OOMKilled"}[10m]) == 1
+                labels:
+                  severity: critical
+      network-rules:
+        groups:
+          - name: network
+            rules:
+              - alert: NetworkReceiveErrors
+                annotations:
+                  summary: Interface {{$labels.device}} on {{$labels.instance}} reported {{$value}} receive errors in the last hour
+                expr: increase_prometheus(node_network_receive_errs_total{job="node-exporter",device=~"en[op].+"}[1h]) > 0
+                labels:
+                  severity: critical
+              - alert: NetworkLinkFlap
+                annotations:
+                  summary: Interface {{$labels.device}} on {{$labels.instance}} lost or regained its link in the last 15 minutes
+                expr: increase_prometheus(node_network_carrier_changes_total{job="node-exporter",device=~"en[op].+"}[15m]) > 0 and on (instance) (time() - node_boot_time_seconds{job="node-exporter"}) > 3600
                 labels:
                   severity: critical

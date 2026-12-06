@@ -131,6 +131,16 @@ params:
   user.max_user_namespaces: "11255"
 ---
 apiVersion: v1alpha1
+kind: ExtensionServiceConfig
+name: nut-client
+configFiles:
+  - content: |-
+      MONITOR ups@192.168.42.80 1 upsmon {{ "{{ op://kubernetes/nut/password }}" }} secondary
+      SHUTDOWNCMD "/sbin/poweroff"
+      SHUTDOWNEXIT no
+    mountPath: /usr/local/etc/nut/upsmon.conf
+---
+apiVersion: v1alpha1
 kind: CRICustomizationConfig
 name: containerd
 content: |

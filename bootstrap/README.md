@@ -289,6 +289,66 @@ For a Postgres major upgrade:
 4. Take a base backup again with the command from step 2. Until it completes,
    a rebuild cannot restore the database.
 
+## UPS shutdown
+
+The node and the network gear use one UniFi UPS 2U at `192.168.42.80`. The UPS
+runs its own NUT (Network UPS Tools) server on port 3493, and this repository
+does not manage it. The node runs the `siderolabs/nut-client` extension from
+[`talos/schematic.yaml.j2`](../talos/schematic.yaml.j2) as a NUT secondary. The
+`ExtensionServiceConfig` in [`talos/cluster.yaml.j2`](../talos/cluster.yaml.j2)
+holds its configuration.
+
+The node monitors `ups@192.168.42.80` as the user `upsmon`, with the password
+from `op://kubernetes/nut/password`. The UPS starts the shutdown when 5 minutes
+of battery runtime remain. As a secondary, the node then shuts down.
+
+To set up the NUT server on the UPS:
+
+1. In UniFi Network, give the UPS the static address `192.168.42.80`.
+2. In the UPS Settings of the UPS, set these fields:
+
+    | Field            | Value                                       |
+    | ---------------- | ------------------------------------------- |
+    | NUT Server       | On                                          |
+    | ID / Hostname    | `ups`                                       |
+    | Port             | `3493`                                      |
+    | Login Credential | On                                          |
+    | Username         | `upsmon`                                    |
+    | Password         | The value of `op://kubernetes/nut/password` |
+
+3. In Default Trigger Point, set these fields. Then apply the changes.
+
+    | Field                                                      | Value |
+    | ---------------------------------------------------------- | ----- |
+    | Start safe shutdown when battery runtime remaining reaches | 5 Min |
+    | Power Cycle on Restore                                     | Off   |
+
+4. Make sure that the node connected:
+
+    ```sh
+    talosctl -n 192.168.42.10 logs ext-nut-client
+    ```
+
+    The log shows `Connected to NUT server 192.168.42.80`.
+
+Power Cycle on Restore stays off. When it is on, the UPS power-cycles its
+outlets each time utility power returns, also after a short outage that started
+no shutdown (see
+[this feature request](https://community.ui.com/questions/Feature-Request-Make-UPS-2U-Auto-Recovery-Power-Cycle-conditional-on-Safe-Shutdown/e73bf22c-8622-480e-8ce5-31532054f02f)).
+That cut reboots the node and the network gear.
+
+The BIOS of the node turns it on after AC power loss. As a result:
+
+- If utility power returns before the trigger point, the node keeps running on
+  battery.
+- If the battery runs out after the node shuts down, the UPS turns off its
+  outlets. When utility power returns, the outlets get power again and the node
+  starts.
+- If utility power returns after the node shuts down but before the battery
+  runs out, the node stays off. In UniFi, turn off the `k8s-0` outlet of the
+  PDU Pro, then turn it on again. You can also press the power button on the
+  node.
+
 ## Single source of truth
 
 The helmfiles define no chart versions and no values of their own. A template

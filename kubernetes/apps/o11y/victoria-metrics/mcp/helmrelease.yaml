@@ -24,6 +24,8 @@ spec:
               VL_INSTANCE_ENTRYPOINT: http://vlsingle-victoria-metrics.o11y.svc.cluster.local:9428
               MCP_SERVER_MODE: http
               MCP_LISTEN_ADDR: :80
+              # Disable server-initiated JSON-RPC pings; envoy ai-gateway's mcp-proxy rejects client responses with 400.
+              MCP_HEARTBEAT_INTERVAL: "0s"
             probes:
               liveness:
                 enabled: true

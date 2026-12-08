@@ -3,13 +3,13 @@
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: MCPRoute
 metadata:
-  name: agent-router-mcp
+  name: agent-router-mcp-ro
 spec:
   parentRefs:
     - name: envoy-internal
       sectionName: https
   hostnames:
-    - mcp.housefam.casa
+    - mcp-ro.housefam.casa
   securityPolicy:
     apiKeyAuth:
       credentialRefs:
@@ -22,6 +22,9 @@ spec:
       kind: Backend
       name: actual
       path: /http
+      toolSelector:
+        includeRegex:
+          - ^(get_|list_|search_|summarize_|run_query$)
     - group: gateway.envoyproxy.io
       kind: Backend
       name: flux
@@ -31,12 +34,57 @@ spec:
     - group: gateway.envoyproxy.io
       kind: Backend
       name: home-assistant
+      toolSelector:
+        includeRegex:
+          - ^(ha_get_|ha_list_|ha_search$|ha_eval_template$|ha_report_issue$|ha_config_get_|ha_config_list_)
     - group: gateway.envoyproxy.io
       kind: Backend
       name: kubesearch
     - group: gateway.envoyproxy.io
       kind: Backend
       name: unifi
+      toolSelector:
+        includeRegex:
+          - ^(unifi_get_|unifi_list_|unifi_tool_index$|unifi_batch_status$|unifi_load_tools$)
     - group: gateway.envoyproxy.io
       kind: Backend
       name: victoria-logs
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/aigateway.envoyproxy.io/mcproute_v1beta1.json
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: MCPRoute
+metadata:
+  name: agent-router-mcp-rw
+spec:
+  parentRefs:
+    - name: envoy-internal
+      sectionName: https
+  hostnames:
+    - mcp-rw.housefam.casa
+  securityPolicy:
+    apiKeyAuth:
+      credentialRefs:
+        - name: agent-router-mcp-secret
+      extractFrom:
+        - headers:
+            - authorization
+  backendRefs:
+    - group: gateway.envoyproxy.io
+      kind: Backend
+      name: actual
+      path: /http
+      toolSelector:
+        excludeRegex:
+          - ^(get_|list_|search_|summarize_|run_query$)
+    - group: gateway.envoyproxy.io
+      kind: Backend
+      name: home-assistant
+      toolSelector:
+        excludeRegex:
+          - ^(ha_get_|ha_list_|ha_search$|ha_eval_template$|ha_report_issue$|ha_config_get_|ha_config_list_)
+    - group: gateway.envoyproxy.io
+      kind: Backend
+      name: unifi
+      toolSelector:
+        excludeRegex:
+          - ^(unifi_get_|unifi_list_|unifi_tool_index$|unifi_batch_status$|unifi_load_tools$)

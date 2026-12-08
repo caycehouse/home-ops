@@ -31,7 +31,7 @@ spec:
               - --disable-admin
               # The gateway may forward either the service name or the client's Host.
               - --allowed-hosts
-              - grafana-mcp.o11y.svc.cluster.local,grafana-mcp.o11y.svc.cluster.local:80,mcp.housefam.casa
+              - grafana-mcp.o11y.svc.cluster.local,grafana-mcp.o11y.svc.cluster.local:80,mcp-ro.housefam.casa
               # Separate listener so kubelet probes skip the Host allowlist.
               - --healthz-address
               - :8080

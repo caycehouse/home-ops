@@ -25,7 +25,7 @@ spec:
             env:
               TZ: America/New_York
               UNIFI_HOST: unifi.internal
-              UNIFI_MCP_ALLOWED_HOSTS: localhost,127.0.0.1,unifi-mcp.default.svc.cluster.local
+              UNIFI_MCP_ALLOWED_HOSTS: localhost,127.0.0.1,unifi-mcp.ai.svc.cluster.local
               UNIFI_MCP_HOST: 0.0.0.0
               UNIFI_MCP_HTTP_ENABLED: true
               UNIFI_MCP_PORT: &port 80

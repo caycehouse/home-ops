@@ -40,7 +40,7 @@ metadata:
 spec:
   endpoints:
     - fqdn:
-        hostname: home-assistant-mcp.default.svc.cluster.local
+        hostname: home-assistant-mcp.ai.svc.cluster.local
         port: 80
 ---
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/gateway.envoyproxy.io/backend_v1alpha1.json
@@ -65,7 +65,7 @@ metadata:
 spec:
   endpoints:
     - fqdn:
-        hostname: unifi-mcp.default.svc.cluster.local
+        hostname: unifi-mcp.ai.svc.cluster.local
         port: 80
 ---
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/gateway.envoyproxy.io/backend_v1alpha1.json

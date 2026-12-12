@@ -5,8 +5,10 @@
 *.env
 *.iso
 *.key
+*.pub
 .decrypted~*
 .DS_Store
 Thumbs.db
 kubeconfig
+mise.local.toml
 talosconfig

@@ -10,5 +10,4 @@ components:
 resources:
   - ./namespace.yaml
   - ./home-assistant-mcp/ks.yaml
-  - ./memini/ks.yaml
   - ./unifi-mcp/ks.yaml

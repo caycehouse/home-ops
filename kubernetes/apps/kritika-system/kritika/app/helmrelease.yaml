@@ -21,17 +21,15 @@ spec:
         admin:
           password: { env: KRITIKA_AUTH_ADMIN_PASSWORD }
       review:
-        model: chatgpt/~sol-latest
-        fallback: openrouter/~openai/gpt-sol-latest
+        model: openai/~sol-latest
+        fallback: chatgpt/~sol-latest
         approve: true
       confidence:
-        model: openrouter/~anthropic/claude-sonnet-latest
+        model: openai/~sol-latest
+        fallback: chatgpt/~sol-latest
       embedding:
-        model: openrouter/voyageai/voyage-code-4
-        dims: 1024
-        documentPrompt: "Represent the document for retrieval: "
-        queryPrompt: "Represent the query for retrieving supporting documents: "
-        similarFloor: 0.3
+        model: openai/text-embedding-3-small
+        dims: 1536
       apps:
         github:
           accounts: [caycehouse]
@@ -40,7 +38,7 @@ spec:
           webhookSecret: { env: KRITIKA_GITHUB_WEBHOOK_SECRET }
       providers:
         chatgpt: { type: chatgpt }
-        openrouter: { type: openrouter, apiKey: { env: KRITIKA_OPENROUTER_API_KEY } }
+        openai: { type: openai, apiKey: { env: KRITIKA_OPENAI_API_KEY } }
       egress:
         allow: ["*"]
         deny: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, "*.internal"]

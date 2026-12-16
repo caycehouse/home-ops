@@ -21,11 +21,11 @@ spec:
         admin:
           password: { env: KRITIKA_AUTH_ADMIN_PASSWORD }
       review:
-        model: openai/~sol-latest
+        model: openrouter/openai/gpt-6.2-sol
         fallback: chatgpt/~sol-latest
         approve: true
       confidence:
-        model: openai/~sol-latest
+        model: openrouter/openai/gpt-6.2-sol
         fallback: chatgpt/~sol-latest
       embedding:
         model: openai/text-embedding-3-small
@@ -39,6 +39,7 @@ spec:
       providers:
         chatgpt: { type: chatgpt }
         openai: { type: openai, apiKey: { env: KRITIKA_OPENAI_API_KEY } }
+        openrouter: { type: openrouter, apiKey: { env: KRITIKA_OPENROUTER_API_KEY } }
       egress:
         allow: ["*"]
         deny: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, "*.internal"]

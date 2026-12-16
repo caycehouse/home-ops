@@ -21,14 +21,14 @@ spec:
         admin:
           password: { env: KRITIKA_AUTH_ADMIN_PASSWORD }
       review:
-        model: openrouter/openai/gpt-6.2-sol
+        model: openrouter/~openai/gpt-sol-latest
         fallback: chatgpt/~sol-latest
         approve: true
       confidence:
-        model: openrouter/openai/gpt-6.2-sol
+        model: openrouter/~openai/gpt-sol-latest
         fallback: chatgpt/~sol-latest
       embedding:
-        model: openai/text-embedding-3-small
+        model: openrouter/openai/text-embedding-3-small
         dims: 1536
       apps:
         github:
@@ -38,7 +38,6 @@ spec:
           webhookSecret: { env: KRITIKA_GITHUB_WEBHOOK_SECRET }
       providers:
         chatgpt: { type: chatgpt }
-        openai: { type: openai, apiKey: { env: KRITIKA_OPENAI_API_KEY } }
         openrouter: { type: openrouter, apiKey: { env: KRITIKA_OPENROUTER_API_KEY } }
       egress:
         allow: ["*"]

@@ -19,7 +19,7 @@ spec:
           app:
             image:
               repository: ghcr.io/victoriametrics/mcp-victorialogs
-              tag: v1.11.0@sha256:791037905b41baf4721f10cdabea63cde45f0deac382ca0321cfe32467ff200e
+              tag: v1.12.0@sha256:00f722519d6b3ffb3397789ab269c70a5a0c852f8da3d7fcdda88edcfec0be7c
             env:
               VL_INSTANCE_ENTRYPOINT: http://vlsingle-victoria-metrics.o11y.svc.cluster.local:9428
               MCP_SERVER_MODE: http

@@ -20,7 +20,7 @@ spec:
           app:
             image:
               repository: mirror.gcr.io/dungfu/twitch-drops-miner
-              tag: latest@sha256:a4c1f98e3678d1ae07817d042ba884f8d3ac240ca70964db9c0576953f0742f0
+              tag: latest@sha256:0f30e4243f80288470153c9d40bbc4f8ef48347b775d265667d1b5119cccaede
             env:
               TZ: America/New_York
               WEBUI_PORT: &port 80

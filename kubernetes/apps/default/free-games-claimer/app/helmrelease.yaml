@@ -22,7 +22,7 @@ spec:
           app:
             image:
               repository: ghcr.io/feldorn/free-games-claimer
-              tag: 2.13.11@sha256:daf14098b2cf9708e4fe923cfefae02bd9fcf7342b299f8d50e22776b6b473e6
+              tag: 2.13.14@sha256:285c03a3574d0daeafa3893bc4bb952626668586c7f2268fb223674c48db5aac
             env:
               LOOP: "86400"
               NOVNC_PORT: &novncPort 6080

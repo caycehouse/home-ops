@@ -15,5 +15,3 @@ spec:
   privateKey:
     algorithm: ECDSA
   secretName: housefam-casa-tls
-  usages:
-    - digital signature

@@ -84,7 +84,7 @@ Secrets are never in-repo. `ExternalSecret` resources pull from **1Password Conn
 
 ## Conventions
 
-- YAML files start with a `# yaml-language-server: $schema=…` line; keep it and use the home-operations schema host for Flux/CRD kinds.
+- Follow existing `# yaml-language-server: $schema=…` conventions for each resource kind. Use the home-operations schema host for Flux and custom resources unless a chart-specific schema is available. Omit schema headers for native RBAC resources.
 - When renaming or moving an app, rename **every** resource (`ks.yaml` name, HelmRelease, ExternalSecret target, generated ConfigMap, PrometheusRule) and update the namespace `kustomization.yaml` reference — names cascade because release name drives resource names.
 - Prefer `git mv` for renames to preserve history.
 - Most apps use the bjw-s `app-template` chart. Pin image and chart versions (tag + digest); Renovate bumps them.

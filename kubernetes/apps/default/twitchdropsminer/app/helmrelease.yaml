@@ -16,6 +16,7 @@ spec:
     controllers:
       twitchdropsminer:
         type: statefulset
+        strategy: Recreate
         containers:
           app:
             image:
@@ -42,7 +43,6 @@ spec:
               limits:
                 memory: 1Gi
         statefulset:
-          podManagementPolicy: Parallel
           volumeClaimTemplates:
             - name: config
               accessMode: ReadWriteOnce

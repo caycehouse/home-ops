@@ -16,6 +16,7 @@ spec:
     controllers:
       freshrss:
         type: statefulset
+        strategy: Recreate
         containers:
           app:
             image:
@@ -40,7 +41,6 @@ spec:
               limits:
                 memory: 512Mi
         statefulset:
-          podManagementPolicy: Parallel
           volumeClaimTemplates:
             - name: config
               accessMode: ReadWriteOnce

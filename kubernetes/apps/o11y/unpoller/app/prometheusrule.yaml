@@ -1,0 +1,30 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/monitoring.coreos.com/prometheusrule_v1.json
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: unpoller-rules
+spec:
+  groups:
+    - name: unpoller.rules
+      rules:
+        - alert: UPSOnBattery
+          expr: unpoller_device_ups_battery_mode == 1
+          for: 6m
+          annotations:
+            summary: >-
+              {{ $labels.device_name }} is running on battery power
+          labels:
+            severity: critical
+
+        - alert: UPSBatteryUnhealthy
+          expr: |-
+            unpoller_device_ups_batteries_ready == 0
+            or unpoller_device_ups_batteries_ready < unpoller_device_ups_batteries_available
+            or unpoller_device_ups_bms_anomaly_count > 0
+          for: 5m
+          annotations:
+            summary: >-
+              {{ $labels.device_name }} reports a battery readiness or management issue
+          labels:
+            severity: critical

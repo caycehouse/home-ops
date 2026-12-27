@@ -42,7 +42,7 @@ description = "Reboot a node"
 extends = "node"
 usage = 'arg "<node>" help="Node to reboot"'
 confirm = { message = "Reboot node {{ usage.node }}?", default = "no" }
-run = 'talosctl -n "$usage_node" reboot -m powercycle'
+run = 'talosctl -n "$usage_node" reboot'
 
 [tasks.render-config]
 description = "Render Talos config for a node"
@@ -109,7 +109,7 @@ confirm = { message = "Upgrade node {{ usage.node }}?", default = "no" }
 run = '''
 eval "args=(${usage_args:-})"
 image="$(mise run //talos:render-config "$usage_node" | yq -r -e 'select(.kind == "UnattendedInstallConfig") | .installer.image')"
-talosctl -n "$usage_node" upgrade -i "$image" -m powercycle --timeout=10m "${args[@]}"
+talosctl -n "$usage_node" upgrade -i "$image" --timeout=10m "${args[@]}"
 '''
 
 [tasks.validate]

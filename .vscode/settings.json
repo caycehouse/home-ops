@@ -18,35 +18,33 @@
     "gotmpl": "go-template"
   },
   "catppuccin-icons.associations.files": {
-    "helmfile.yaml": "helm",
     "kubeconfig": "config",
     "talosconfig": "config"
   },
   "catppuccin-icons.associations.folders": {
     // top level
-    "workflows": "folder_workflows",
     ".private": "folder_private",
     "bootstrap": "folder_scripts",
     "helmfile": "folder_config",
     "kubernetes": "folder_kubernetes",
-    "flux": "folder_workflows",
-    "talos": "folder_linux",
     "nodes": "folder_server",
+    "talos": "folder_linux",
+    "workflows": "folder_workflows",
     // namespaces
     "actions-runner-system": "folder_github",
+    "ai": "folder_api",
     "cert-manager": "folder_security",
     "cnpg-system": "folder_database",
     "default": "folder_app",
     "external-secrets": "folder_private",
     "flux-system": "folder_workflows",
-    "games": "folder_roblox",
+    "kopiur-system": "folder_aws",
     "kritika-system": "folder_audit",
     "kube-system": "folder_kubernetes",
+    "miroir-system": "folder_database",
     "network": "folder_connection",
     "o11y": "folder_debug",
-    "miroir-system": "folder_database",
-    "tuppr-system": "folder_download",
-    "kopiur-system": "folder_aws"
+    "tuppr-system": "folder_download"
   },
   "terminal.integrated.fontSize": 14,
   "vs-kubernetes": {
